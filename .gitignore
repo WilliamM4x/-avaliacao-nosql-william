@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+backup/
+coverage/
+*.log
+.DS_Store
+.env
+guia.md
+Guia_Aluno_Avaliacao_MongoDB_DSM (1).pdf
