@@ -1,0 +1,164 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\graphicspath{{./}}
+
+\title{Registro de Evidências\\Avaliação Prática de MongoDB, Mongoose e API REST}
+\author{William Max dos S S Silva \\ Turma: DSM3 -- FATEC -- Centro Paula Souza \\ Repositório: \url{https://github.com/WilliamM4x/-avaliacao-nosql-william}}
+\date{30/11/2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Ambiente e Health Check}
+Validação da inicialização da API e da conexão com o MongoDB através do endpoint \texttt{GET /api/health}, retornando HTTP 200 com \texttt{\{"status": "ok", "database": true\}}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{Screenshot_2026-11-30_20-22-31.png}
+  \caption{Requisição \texttt{GET http://localhost:3000/api/health} no Postman retornando HTTP 200.}
+\end{figure}
+
+\section{Modelagem Documental (TODO 1)}
+Validações aplicadas em \texttt{src/models/product.model.ts} (\texttt{preco >= 0}, \texttt{estoque} inteiro \texttt{>= 0}, \texttt{nome} obrigatório normalizado com \texttt{trim}, \texttt{categoriaId} referenciando \texttt{Category}) e criação do índice composto \texttt{\{ categoriaId: 1, ativo: 1 \}}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{indeicesTodo12.png}
+  \caption{Verificação dos índices da coleção \texttt{products} em \texttt{avaliacao\_nosql\_dsm} via \texttt{db.products.getIndexes()}, confirmando o índice composto \texttt{categoriaId\_1\_ativo\_1}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{categorias.png}
+  \caption{Consulta às categorias populadas em \texttt{avaliacao\_nosql\_dsm} via \texttt{db.categories.find(\{\}, \{ nome: 1 \})}, utilizadas como referência (\texttt{categoriaId}) na criação de produtos.}
+\end{figure}
+
+\section{CRUD de Produtos (TODO 2 e TODO 4)}
+\subsection{Criação de Produto (\texttt{POST /api/products})}
+Requisição \texttt{POST http://localhost:3000/api/products} criando o produto \emph{Monitor 24} vinculado à categoria \emph{Periféricos} (\texttt{6b0e0c22c58ef809d1d8e1a3}), retornando HTTP 201 com \texttt{\_id} e timestamps.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{registrotodo2post.png}
+  \caption{Criação de produto via \texttt{POST /api/products} retornando HTTP 201 Created.}
+\end{figure}
+
+\subsection{Consulta por ID (\texttt{GET /api/products/:id})}
+Requisição \texttt{GET http://localhost:3000/api/products/6b0e0da16b91513da4f483d8} validando o \texttt{ObjectId} e retornando HTTP 200 com o documento cadastrado.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{registrotodo2get.png}
+  \caption{Consulta por ID via \texttt{GET /api/products/:id} retornando HTTP 200 OK.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{registrotodo2getinvalido.png}
+  \caption{Consulta com formato de \texttt{ObjectId} inválido via \texttt{GET /api/products/:id} retornando HTTP 400 Bad Request.}
+\end{figure}
+
+\subsection{Atualização com \texttt{\$set} e \texttt{\$inc} (\texttt{PATCH /api/products/:id})}
+Requisição \texttt{PATCH http://localhost:3000/api/products/6b0e0da16b91513da4f483d8} atualizando preço e descrição via \texttt{\$set} e decrementando o estoque em 2 unidades via \texttt{\$inc} (de 10 para 8), além do teste de bloqueio de estoque negativo retornando HTTP 400.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo4patch.png}
+  \caption{Atualização com \texttt{\$set} e \texttt{\$inc} via \texttt{PATCH /api/products/:id} retornando HTTP 200 OK.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo4estoqnegativo.png}
+  \caption{Recusa de \texttt{estoqueDelta: -999} via \texttt{PATCH /api/products/:id} retornando HTTP 400 Bad Request.}
+\end{figure}
+
+\subsection{Desativação (\texttt{DELETE /api/products/:id})}
+Requisição \texttt{DELETE http://localhost:3000/api/products/6b0e0da16b91513da4f483d8} realizando desativação lógica (\texttt{ativo: false}) e preservando o documento para histórico.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo4delete.png}
+  \caption{Desativação lógica via \texttt{DELETE /api/products/:id} retornando HTTP 200 OK com \texttt{ativo: false}.}
+\end{figure}
+
+\section{Filtros e Operadores (TODO 3)}
+Validação dos filtros permitidos construídos em \texttt{buildProductFilter}, contemplando igualdade booleana, comparação (\texttt{\$lte}), intervalo (\texttt{\$gte}/\texttt{\$lte}), regex segura com escape e limite de caracteres, operadores lógicos (\texttt{\$and}/\texttt{\$or}) e existência (\texttt{\$exists}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo3equal.png}
+  \caption{Filtro de igualdade booleana: \texttt{GET /api/products?ativo=true}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo3lte.png}
+  \caption{Filtro de comparação (\texttt{\$lte}): \texttt{GET /api/products?estoqueMax=10}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo3ltegte.png}
+  \caption{Filtro de intervalo (\texttt{\$gte} e \texttt{\$lte}): \texttt{GET /api/products?precoMin=100\&precoMax=500}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo3regex.png}
+  \caption{Busca textual com regex segura: \texttt{GET /api/products?termo=usb}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo3and.png}
+  \caption{Combinação lógica padrão (\texttt{\$and}): \texttt{GET /api/products?ativo=true\&precoMin=100}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo3or.png}
+  \caption{Combinação lógica alternativa (\texttt{\$or}): \texttt{GET /api/products?ativo=true\&precoMin=100\&modo=ou}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo3exists.png}
+  \caption{Filtro de existência (\texttt{\$exists}): \texttt{GET /api/products?somenteComDescricao=true}.}
+\end{figure}
+
+\section{Paginação e Ordenação (TODO 5)}
+Validação da paginação em \texttt{listProducts} com ordenação estável (\texttt{createdAt} e \texttt{\_id}), retorno dos metadados (\texttt{page}, \texttt{limit}, \texttt{total}, \texttt{totalPages}) e imposição do teto máximo de 50 itens por página.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo5limit.png}
+  \caption{Paginação com \texttt{GET /api/products?page=1\&limit=2} retornando 2 itens e metadados (\texttt{total: 17}).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{todo5limitmax.png}
+  \caption{Teste de teto máximo com \texttt{GET /api/products?page=1\&limit=100}, limitado pela API a \texttt{limit: 50}.}
+\end{figure}
+
+\section{Aggregation Framework (TODO 6)}
+% Inserir figura de GET /api/reports/stock-by-category
+
+\section{Segurança e Monitoramento (\texttt{explain})}
+% Inserir figura/resultado do explain("executionStats") e medidas de segurança aplicadas
+
+\section{Backup e Restauração}
+% Inserir figura/evidência do mongodump, mongorestore e conferência no banco de destino
+
+\end{document}
+

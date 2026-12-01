@@ -1,0 +1,39 @@
+\relax 
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\catcode `"\active 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\babel@aux{brazil}{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Ambiente e Health Check}{1}{section.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Requisição \texttt  {GET http://localhost:3000/api/health} no Postman retornando HTTP 200.}}{1}{figure.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Modelagem Documental (TODO 1)}{1}{section.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Verificação dos índices da coleção \texttt  {products} em \texttt  {avaliacao\_nosql\_dsm} via \texttt  {db.products.getIndexes()}, confirmando o índice composto \texttt  {categoriaId\_1\_ativo\_1}.}}{2}{figure.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Consulta às categorias populadas em \texttt  {avaliacao\_nosql\_dsm} via \texttt  {db.categories.find(\{\}, \{ nome: 1 \})}, utilizadas como referência (\texttt  {categoriaId}) na criação de produtos.}}{2}{figure.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}CRUD de Produtos (TODO 2 e TODO 4)}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Criação de Produto (\texttt  {POST /api/products})}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Criação de produto via \texttt  {POST /api/products} retornando HTTP 201 Created.}}{3}{figure.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Consulta por ID (\texttt  {GET /api/products/:id})}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Consulta por ID via \texttt  {GET /api/products/:id} retornando HTTP 200 OK.}}{4}{figure.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Consulta com formato de \texttt  {ObjectId} inválido via \texttt  {GET /api/products/:id} retornando HTTP 400 Bad Request.}}{4}{figure.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Atualização com \texttt  {\$set} e \texttt  {\$inc} (\texttt  {PATCH /api/products/:id})}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Atualização com \texttt  {\$set} e \texttt  {\$inc} via \texttt  {PATCH /api/products/:id} retornando HTTP 200 OK.}}{5}{figure.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Recusa de \texttt  {estoqueDelta: -999} via \texttt  {PATCH /api/products/:id} retornando HTTP 400 Bad Request.}}{6}{figure.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Desativação (\texttt  {DELETE /api/products/:id})}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Desativação lógica via \texttt  {DELETE /api/products/:id} retornando HTTP 200 OK com \texttt  {ativo: false}.}}{7}{figure.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Filtros e Operadores (TODO 3)}{7}{section.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Filtro de igualdade booleana: \texttt  {GET /api/products?ativo=true}.}}{8}{figure.10}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Filtro de comparação (\texttt  {\$lte}): \texttt  {GET /api/products?estoqueMax=10}.}}{9}{figure.11}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Filtro de intervalo (\texttt  {\$gte} e \texttt  {\$lte}): \texttt  {GET /api/products?precoMin=100\&precoMax=500}.}}{10}{figure.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Busca textual com regex segura: \texttt  {GET /api/products?termo=usb}.}}{11}{figure.13}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Combinação lógica padrão (\texttt  {\$and}): \texttt  {GET /api/products?ativo=true\&precoMin=100}.}}{12}{figure.14}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Combinação lógica alternativa (\texttt  {\$or}): \texttt  {GET /api/products?ativo=true\&precoMin=100\&modo=ou}.}}{13}{figure.15}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Filtro de existência (\texttt  {\$exists}): \texttt  {GET /api/products?somenteComDescricao=true}.}}{14}{figure.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Paginação e Ordenação (TODO 5)}{14}{section.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Paginação com \texttt  {GET /api/products?page=1\&limit=2} retornando 2 itens e metadados (\texttt  {total: 17}).}}{15}{figure.17}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Teste de teto máximo com \texttt  {GET /api/products?page=1\&limit=100}, limitado pela API a \texttt  {limit: 50}.}}{16}{figure.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Aggregation Framework (TODO 6)}{16}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Segurança e Monitoramento (\texttt  {explain})}{16}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Backup e Restauração}{16}{section.8}\protected@file@percent }
+\gdef \@abspage@last{16}
